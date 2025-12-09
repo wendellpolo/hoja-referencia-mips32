@@ -1,0 +1,106 @@
+% Hoja de referencia Mips-32.
+
+\documentclass[12pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{listings}
+\usepackage{courier}
+\usepackage[spanish]{babel}
+
+\lstset{
+  basicstyle=\ttfamily\small,
+  frame=single,
+  columns=fullflexible,
+  keepspaces=true
+}
+
+\begin{document}
+\title{\textbf{Hoja Referencia MIPS32}}
+\author{Wendell Polo 31648447}
+\date{}
+\maketitle
+
+\section*{Registros y su Función}
+\begin{itemize}
+  \item \$zero: constante 0
+  \item \$v0--\$v1: valores de retorno y códigos de syscall
+  \item \$a0--\$a3: argumentos
+  \item \$t0--\$t7: registros temporales
+  \item \$s0--\$s7: registros salvados
+  \item \$sp: apuntador de pila
+  \item \$fp: frame pointer
+  \item \$ra: return address
+\end{itemize}
+
+\section*{Aritmética}
+\begin{lstlisting}
+add $t0, $t1, $t2    # suma
+addi $t0, $t1, 5     # suma inmediata
+mul $t0, $t1, $t2    # multiplicación
+div $t1, $t2         # lo=t1/t2, hi=t1%t2
+mflo $t0             # cociente
+mfhi $t0             # residuo
+\end{lstlisting}
+
+\section*{Shifts}
+\begin{lstlisting}
+sll $t0, $t1, 2      # shift left lógico
+sra $t0, $t1, 2      # shift right aritmético
+\end{lstlisting}
+
+\section*{Carga y Almacenamiento}
+\begin{lstlisting}
+lw $t0, 0($t1)       # cargar palabra
+sw $t0, 0($t1)       # guardar palabra
+li $t0, 10           # cargar inmediato
+la $t0, etiqueta     # cargar dirección
+move $t0, $t1        # copiar
+\end{lstlisting}
+
+\section*{Saltos y Condiciones}
+\begin{lstlisting}
+beq $t0, $t1, etq    # branch si iguales
+bne $t0, $t1, etq    # branch si distintos
+blt $t0, $t1, etq    # menor
+ble $t0, $t1, etq    # menor o igual
+j etq                # salto
+jal etq              # llamar función
+jr $ra               # return
+\end{lstlisting}
+
+\section*{Syscalls}
+\begin{lstlisting}
+# imprimir entero
+li $v0, 1
+move $a0, $t0
+syscall
+
+# imprimir string
+li $v0, 4
+la $a0, msg
+syscall
+
+# imprimir char
+li $v0, 11
+li $a0, 'A'
+syscall
+
+# leer entero
+li $v0, 5
+syscall
+
+# leer char
+li $v0, 12
+syscall
+
+# reservar memoria
+li $v0, 9
+li $a0, 100
+syscall
+
+# terminar programa
+li $v0, 10
+syscall
+\end{lstlisting}
+
+\end{document}
+
